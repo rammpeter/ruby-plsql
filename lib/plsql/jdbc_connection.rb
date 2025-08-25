@@ -2,17 +2,23 @@ begin
   require "java"
   require "jruby"
 
-  # ojdbc6.jar or ojdbc5.jar file should be in JRUBY_HOME/lib or should be in ENV['PATH'] or load path
+  # ojdbcx.jar files should be in JRUBY_HOME/lib or should be in ENV['PATH'] or load path
 
   java_version = java.lang.System.getProperty("java.version")
   ojdbc_jars = if java_version =~ /^1.5/
     %w(ojdbc5.jar)
-  elsif java_version =~ /^1.6/
+  elsif java_version =~ /^1.6/ 
     %w(ojdbc6.jar)
-  elsif java_version >= "1.7"
+  elsif java_version =~ /^1.7/ 
     # Oracle 11g client ojdbc6.jar is also compatible with Java 1.7
     # Oracle 12c client provides new ojdbc7.jar
     %w(ojdbc7.jar ojdbc6.jar)
+  elsif java_version =~ /^1.8/ 
+    %w(ojdbc8.jar ojdbc7.jar ojdbc6.jar)
+  elsif java_version =~ /^11/ 
+    %w(ojdbc11.jar ojdbc8.jar ojdbc7.jar ojdbc6.jar)
+  elsif java_version >= "17" 
+    %w(ojdbc17.jar ojdbc11.jar ojdbc8.jar ojdbc7.jar ojdbc6.jar)
   else
     []
   end
